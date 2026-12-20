@@ -5,7 +5,7 @@ global bc_buf
 compile:
     ; content: rdi
     ; len: rsi
-    ; (ret) buf_len: rax (in bc_buf)
+    ; (ret) buf_len: rax (in bc_buf), -1 on error
     push rbp
     mov rbp, rsp
     xor rax, rax                    ; buf_len
@@ -68,6 +68,8 @@ compile:
     pop rsi
     pop rcx
     pop rax
+    cmp r8, -1
+    je .error                   ; unmatched '['
     mov word [rcx + rax + 1], r8w
     add rax, 3
     jmp .main_loop
@@ -87,10 +89,16 @@ compile:
     pop rsi
     pop rcx
     pop rax
+    cmp r8, -1
+    je .error                   ; unmatched ']'
     mov word [rcx + rax + 1], r8w
     add rax, 3
     jmp .main_loop
 .end:
+    pop rbp
+    ret
+.error:
+    mov rax, -1
     pop rbp
     ret
 _find_matched_left_bracket:

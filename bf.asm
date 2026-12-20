@@ -19,6 +19,8 @@ _start:
     lea rdi, [rel src_buf]
     mov rsi, rax
     call compile
+    test rax, rax
+    js compile_error
     mov rsi, rax                ; bc_buf_len
 
     lea rdi, [rel bc_buf]
@@ -29,6 +31,12 @@ _start:
 
 read_error:
     lea rdi, [rel read_err_msg]
+    call print_str
+    mov rdi, 1
+    call exit
+
+compile_error:
+    lea rdi, [rel compile_err_msg]
     call print_str
     mov rdi, 1
     call exit
@@ -46,6 +54,7 @@ section .rodata
 usage_msg: db `Usage: bf <filepath>\n`
 usage_msg_len: equ $ - usage_msg
 read_err_msg: db `Error: cannot read file\n`, 0
+compile_err_msg: db `Error: unmatched bracket\n`, 0
 src_buf_size: equ 1 << 20
 
 section .bss
