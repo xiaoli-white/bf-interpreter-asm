@@ -55,7 +55,7 @@ usage_msg: db `Usage: bf <filepath>\n`
 usage_msg_len: equ $ - usage_msg
 read_err_msg: db `Error: cannot read file\n`, 0
 compile_err_msg: db `Error: unmatched bracket\n`, 0
-src_buf_size: equ 1 << 20
+src_buf_size: equ 4 << 20
 
 section .bss
-src_buf resb 1 << 20
+src_buf resb 4 << 20
